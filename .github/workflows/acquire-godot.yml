@@ -13,35 +13,67 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
-      - name: Download official Godot Linux editor
+      - name: Download and verify Godot Linux editor
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p dist
-          curl --fail --location --retry 4 --retry-all-errors \
-            "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip" \
-            -o dist/Godot_v4.7.2-stable_linux.x86_64.zip
+          curl --fail --location --retry 4 --retry-all-errors "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip" -o dist/Godot_v4.7.2-stable_linux.x86_64.zip
           echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  dist/Godot_v4.7.2-stable_linux.x86_64.zip" | sha256sum --check
           unzip -q dist/Godot_v4.7.2-stable_linux.x86_64.zip -d dist/editor
           chmod +x dist/editor/Godot_v4.7.2-stable_linux.x86_64
           dist/editor/Godot_v4.7.2-stable_linux.x86_64 --headless --version
 
-      - name: Download official Android export templates
+      - name: Upload Godot Linux editor
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot-4.7.2-linux-x86_64
+          path: dist/Godot_v4.7.2-stable_linux.x86_64.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+
+      - name: Download and verify Android export templates
         shell: bash
         run: |
           set -euo pipefail
-          curl --fail --location --retry 4 --retry-all-errors \
-            "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_export_templates.tpz" \
-            -o dist/Godot_v4.7.2-stable_export_templates.tpz
+          curl --fail --location --retry 4 --retry-all-errors "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_export_templates.tpz" -o dist/Godot_v4.7.2-stable_export_templates.tpz
           echo "f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011  dist/Godot_v4.7.2-stable_export_templates.tpz" | sha256sum --check
+          mkdir -p dist/template-parts
+          split -b 400M -d -a 2 dist/Godot_v4.7.2-stable_export_templates.tpz dist/template-parts/templates.part-
 
-      - name: Package verified downloads
+      - name: Upload Android templates part 00
         uses: actions/upload-artifact@v4
         with:
-          name: godot-4.7.2-linux-x86_64-and-android-templates
-          path: |
-            dist/Godot_v4.7.2-stable_linux.x86_64.zip
-            dist/Godot_v4.7.2-stable_export_templates.tpz
+          name: godot-4.7.2-android-templates-part-00
+          path: dist/template-parts/templates.part-00
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+
+      - name: Upload Android templates part 01
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot-4.7.2-android-templates-part-01
+          path: dist/template-parts/templates.part-01
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+
+      - name: Upload Android templates part 02
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot-4.7.2-android-templates-part-02
+          path: dist/template-parts/templates.part-02
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+
+      - name: Upload Android templates part 03
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot-4.7.2-android-templates-part-03
+          path: dist/template-parts/templates.part-03
           if-no-files-found: error
           compression-level: 0
           retention-days: 3
