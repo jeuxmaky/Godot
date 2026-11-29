@@ -2,6 +2,10 @@ name: Acquire Godot 4.7.2 Linux + Android templates
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/acquire-godot.yml"
 
 permissions:
   contents: read
