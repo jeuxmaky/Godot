@@ -110,6 +110,71 @@ jobs:
           test -s project.godot
           test -s export_presets.cfg
           grep -q 'name="Android"' export_presets.cfg
+          # Godot 4.7 requires ETC2/ASTC texture import for Android and ignores
+          # per-preset Min/Target SDK overrides unless Gradle export is enabled.
+          sed -i '/^textures\/vram_compression\/import_etc2_astc=/d' project.godot
+          sed -i '/^\[rendering\]$/a textures/vram_compression/import_etc2_astc=true' project.godot
+          sed -i '/^gradle_build\/min_sdk=/d; /^gradle_build\/target_sdk=/d' export_presets.cfg
+          grep -q '^textures/vram_compression/import_etc2_astc=true
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.config/godot"
+          cat > "$HOME/.config/godot/editor_settings-4.tres" <<EOF
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/java_sdk_path = "$JAVA_HOME"
+          export/android/android_sdk_path = "$ANDROID_HOME"
+          EOF
+
+      - name: Import and parse Godot project
+        working-directory: games/nexus-aether-clash
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT_SILENCE_ROOT_WARNING=1 "$GODOT_BIN" --headless --editor --path . --quit
+
+      - name: Run gameplay smoke tests
+        working-directory: games/nexus-aether-clash
+        shell: bash
+        run: |
+          set -euo pipefail
+          GODOT_SILENCE_ROOT_WARNING=1 "$GODOT_BIN" --headless --path . --script res://tests/smoke_test.gd
+
+      - name: Export signed Android debug APK
+        working-directory: games/nexus-aether-clash
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          GODOT_SILENCE_ROOT_WARNING=1 "$GODOT_BIN" --headless --path . --export-debug "Android" build/Nexus-Aether-Clash-debug.apk
+          test -s build/Nexus-Aether-Clash-debug.apk
+          unzip -t build/Nexus-Aether-Clash-debug.apk >/dev/null
+          "$ANDROID_HOME/build-tools/35.0.1/apksigner" verify --verbose build/Nexus-Aether-Clash-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.1/aapt" dump badging build/Nexus-Aether-Clash-debug.apk | grep -F "package: name='com.jeuxmaky.nexusaetherclash'"
+
+      - name: Record APK checksum and size
+        working-directory: games/nexus-aether-clash
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum build/Nexus-Aether-Clash-debug.apk | tee build/SHA256SUMS.txt
+          du -h build/Nexus-Aether-Clash-debug.apk
+
+      - name: Upload installable debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexus-aether-clash-android-debug-apk
+          path: |
+            games/nexus-aether-clash/build/Nexus-Aether-Clash-debug.apk
+            games/nexus-aether-clash/build/SHA256SUMS.txt
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+ project.godot
+          ! grep -q '^gradle_build/min_sdk=' export_presets.cfg
+          ! grep -q '^gradle_build/target_sdk=' export_presets.cfg
 
       - name: Configure Godot Android SDK paths
         shell: bash
