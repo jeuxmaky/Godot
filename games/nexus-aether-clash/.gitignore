@@ -1,0 +1,9 @@
+.godot/
+.import/
+.export/
+build/
+*.import
+*.translation
+*.log
+*.uid
+.DS_Store
