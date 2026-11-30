@@ -110,24 +110,15 @@ jobs:
           test -s project.godot
           test -s export_presets.cfg
           grep -q 'name="Android"' export_presets.cfg
-          # Godot 4.7 requires ETC2/ASTC texture import for Android and ignores
-          # per-preset Min/Target SDK overrides unless Gradle export is enabled.
+          # ETC2/ASTC import is required for Android; Min/Target SDK overrides require Gradle builds.
           sed -i '/^textures\/vram_compression\/import_etc2_astc=/d' project.godot
           sed -i '/^\[rendering\]$/a textures/vram_compression/import_etc2_astc=true' project.godot
           sed -i '/^gradle_build\/min_sdk=/d; /^gradle_build\/target_sdk=/d' export_presets.cfg
-          grep -q '^textures/vram_compression/import_etc2_astc=true
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p "$HOME/.config/godot"
-          cat > "$HOME/.config/godot/editor_settings-4.tres" <<EOF
-          [gd_resource type="EditorSettings" format=3]
+          grep -Fq 'textures/vram_compression/import_etc2_astc=true' project.godot
+          ! grep -Fq 'gradle_build/min_sdk=' export_presets.cfg
+          ! grep -Fq 'gradle_build/target_sdk=' export_presets.cfg
 
-          [resource]
-          export/android/java_sdk_path = "$JAVA_HOME"
-          export/android/android_sdk_path = "$ANDROID_HOME"
-          EOF
-
+      - name: Configure Godot Android SDK paths
       - name: Import and parse Godot project
         working-directory: games/nexus-aether-clash
         shell: bash
