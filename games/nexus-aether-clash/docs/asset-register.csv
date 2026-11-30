@@ -1,0 +1,6 @@
+asset_id,asset_type,asset_path,origin,license,credit,modifications,status
+CHAR-KAIRO,3D procedural character,res://scripts/fighter.gd,Original Godot procedural meshes,Original / project-owned,N/A,Mesh primitives assembled at runtime,Implemented
+CHAR-RIVALS,3D procedural characters,res://scripts/main.gd,Original Godot procedural meshes,Original / project-owned,N/A,Shared mesh construction with original palettes,Implemented
+ARENA-DOJO,3D environment,res://scripts/main.gd,Original Godot geometry,Original / project-owned,N/A,Primitive floor pillars lights and rings,Implemented
+UI-HUD,UI,res://scripts/main.gd,Original scripted interface,Original / project-owned,N/A,Touch controls and combat HUD,Implemented
+FX-AETHER,3D VFX,res://scripts/energy_blast.gd;res://scripts/player.gd,Original procedural effects,Original / project-owned,N/A,Energy orb and shockwave,Implemented
