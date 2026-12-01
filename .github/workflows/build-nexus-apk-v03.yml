@@ -1,12 +1,11 @@
-name: Build NEXUS Aether Clash v0.3 Android APK
+name: Build NEXUS Aether Clash Movement v0.4 Android APK
 
 on:
   push:
     branches:
       - game/nexus-aether-clash
     paths:
-      - 'games/nexus-aether-clash/source-bundle/**'
-      - '.github/workflows/build-nexus-apk-v03.yml'
+      - 'games/nexus-aether-clash/trigger-build-v04.txt'
   workflow_dispatch:
 
 permissions:
@@ -15,7 +14,7 @@ permissions:
 jobs:
   build-android:
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    timeout-minutes: 90
     steps:
       - name: Checkout project
         uses: actions/checkout@v4
@@ -25,13 +24,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-
-      - name: Set up Python and Pillow
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Install asset generator dependency
-        run: python -m pip install --disable-pip-version-check Pillow
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
@@ -60,7 +52,7 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/godot-editor
           curl --fail --location --retry 4 --retry-all-errors \
-            "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip" \
+            "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip" \
             -o /tmp/godot-editor.zip
           echo "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4  /tmp/godot-editor.zip" | sha256sum --check
           unzip -q /tmp/godot-editor.zip -d /tmp/godot-editor
@@ -72,7 +64,7 @@ jobs:
         run: |
           set -euo pipefail
           curl --fail --location --retry 4 --retry-all-errors \
-            "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_export_templates.tpz" \
+            "https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_export_templates.tpz" \
             -o /tmp/godot-android-templates.tpz
           echo "f298490b8d44d934be425a5a65a51bf15f422428b229a06a6e11d9ffea248011  /tmp/godot-android-templates.tpz" | sha256sum --check
           TEMPLATE_DIR="$HOME/.local/share/godot/export_templates/4.7.2.stable"
@@ -85,7 +77,7 @@ jobs:
           done
           printf '4.7.2.stable\n' > "$TEMPLATE_DIR/version.txt"
 
-      - name: Create temporary Android debug signing key
+      - name: Create Android debug signing key
         shell: bash
         run: |
           set -euo pipefail
@@ -101,20 +93,20 @@ jobs:
           echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey" >> "$GITHUB_ENV"
           echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android" >> "$GITHUB_ENV"
 
-      - name: Restore NEXUS v0.3 source
+      - name: Restore complete NEXUS v0.4 source
         working-directory: games/nexus-aether-clash
         shell: bash
         run: |
           set -euo pipefail
-          cat source-bundle/part-*.b64 | base64 --decode > /tmp/nexus-v0.3.tar.gz
-          tar -xzf /tmp/nexus-v0.3.tar.gz -C .
+          cat source-bundle/part-*.b64 | base64 --decode > /tmp/nexus-v0.4.tar.gz
+          tar -tzf /tmp/nexus-v0.4.tar.gz >/dev/null
+          tar -xzf /tmp/nexus-v0.4.tar.gz -C .
           test -s project.godot
-          test -s scripts/main.gd
-          test -s assets/characters/kairo_run.webp
-          python tools/generate_assets.py
-          sed -i '/^textures\/vram_compression\/import_etc2_astc=/d' project.godot
-          sed -i '/^\[rendering\]$/a textures/vram_compression/import_etc2_astc=true' project.godot
-          sed -i '/^gradle_build\/min_sdk=/d; /^gradle_build\/target_sdk=/d' export_presets.cfg
+          test -s scripts/player.gd
+          test -s scripts/fighter.gd
+          test -s scripts/virtual_joystick.gd
+          test -s tests/smoke_test.gd
+          ! grep -R 'spawn_enemy\|Enemy' -n scripts scenes
 
       - name: Configure Godot Android SDK paths
         shell: bash
@@ -136,7 +128,7 @@ jobs:
           set -euo pipefail
           GODOT_SILENCE_ROOT_WARNING=1 "$GODOT_BIN" --headless --editor --path . --quit
 
-      - name: Run gameplay smoke tests
+      - name: Run movement and camera tests
         working-directory: games/nexus-aether-clash
         shell: bash
         run: |
@@ -149,27 +141,27 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p build
-          GODOT_SILENCE_ROOT_WARNING=1 "$GODOT_BIN" --headless --path . --export-debug "Android" build/Nexus-Aether-Clash-v0.3-debug.apk
-          test -s build/Nexus-Aether-Clash-v0.3-debug.apk
-          unzip -t build/Nexus-Aether-Clash-v0.3-debug.apk >/dev/null
-          "$ANDROID_HOME/build-tools/35.0.1/apksigner" verify --verbose build/Nexus-Aether-Clash-v0.3-debug.apk
-          "$ANDROID_HOME/build-tools/35.0.1/aapt" dump badging build/Nexus-Aether-Clash-v0.3-debug.apk | grep -F "package: name='com.jeuxmaky.nexusaetherclash'"
+          GODOT_SILENCE_ROOT_WARNING=1 "$GODOT_BIN" --headless --path . --export-debug "Android" build/NEXUS-AETHER-CLASH-Movement-v0.4.apk
+          test -s build/NEXUS-AETHER-CLASH-Movement-v0.4.apk
+          unzip -t build/NEXUS-AETHER-CLASH-Movement-v0.4.apk >/dev/null
+          "$ANDROID_HOME/build-tools/35.0.1/apksigner" verify --verbose build/NEXUS-AETHER-CLASH-Movement-v0.4.apk
+          "$ANDROID_HOME/build-tools/35.0.1/aapt" dump badging build/NEXUS-AETHER-CLASH-Movement-v0.4.apk | grep -F "package: name='com.jeuxmaky.nexusaetherclashmove'"
 
-      - name: Verify version and checksum
+      - name: Verify APK version and checksum
         working-directory: games/nexus-aether-clash
         shell: bash
         run: |
           set -euo pipefail
-          "$ANDROID_HOME/build-tools/35.0.1/aapt" dump badging build/Nexus-Aether-Clash-v0.3-debug.apk | grep -F "versionName='0.3.0'"
-          sha256sum build/Nexus-Aether-Clash-v0.3-debug.apk | tee build/SHA256SUMS.txt
-          du -h build/Nexus-Aether-Clash-v0.3-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.1/aapt" dump badging build/NEXUS-AETHER-CLASH-Movement-v0.4.apk | grep -F "versionName='0.4.0'"
+          sha256sum build/NEXUS-AETHER-CLASH-Movement-v0.4.apk | tee build/SHA256SUMS.txt
+          du -h build/NEXUS-AETHER-CLASH-Movement-v0.4.apk
 
       - name: Upload installable APK
         uses: actions/upload-artifact@v4
         with:
-          name: nexus-aether-clash-v0.3-android-apk
+          name: nexus-aether-clash-movement-v0.4-android-apk
           path: |
-            games/nexus-aether-clash/build/Nexus-Aether-Clash-v0.3-debug.apk
+            games/nexus-aether-clash/build/NEXUS-AETHER-CLASH-Movement-v0.4.apk
             games/nexus-aether-clash/build/SHA256SUMS.txt
           if-no-files-found: error
           compression-level: 0
