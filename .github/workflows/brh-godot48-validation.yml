@@ -1,0 +1,75 @@
+name: Battle Royale Haiti — Godot 4.8 validation
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - brh-v*
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Download verified Battle Royale Haiti v0.9.0 source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 4 --retry-all-errors \
+            "https://cdn.creativeclaw.co/u/06f4fc34/zips/34dc5b61-e7ec-400a-9a59-c7605b21df90.zip" \
+            -o brh-v0.9.0.zip
+          echo "1dbf2baea8e4413dd65ea1e269757988850515301b0ddf7fcf29ec81d671d12c  brh-v0.9.0.zip" | sha256sum --check
+          unzip -q brh-v0.9.0.zip -d source
+
+      - name: Locate Godot project
+        id: project
+        shell: bash
+        run: |
+          set -euo pipefail
+          PROJECT_FILE="$(find source -name project.godot -type f -print -quit)"
+          test -n "$PROJECT_FILE"
+          echo "dir=$(dirname "$PROJECT_FILE")" >> "$GITHUB_OUTPUT"
+
+      - name: Install Godot 4.8
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 4 --retry-all-errors \
+            "https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip" \
+            -o godot.zip
+          mkdir godot
+          unzip -q godot.zip -d godot
+          chmod +x godot/Godot_v4.8-stable_linux.x86_64
+          echo "$PWD/godot" >> "$GITHUB_PATH"
+
+      - name: Import project and parse resources
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot --headless --editor --path "${{ steps.project.outputs.dir }}" --quit
+
+      - name: Launch main menu scene
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot --headless --path "${{ steps.project.outputs.dir }}" --scene res://scenes/main_menu.tscn --quit-after 180
+
+      - name: Launch gameplay scene
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot --headless --path "${{ steps.project.outputs.dir }}" --scene res://scenes/gameplay.tscn --quit-after 180
+
+      - name: Run static project QA
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "${{ steps.project.outputs.dir }}"
+          if [ -f qa/static_project_check.py ]; then
+            python3 qa/static_project_check.py
+          else
+            echo "Static QA script not present; Godot import and scene launch checks completed."
+          fi
