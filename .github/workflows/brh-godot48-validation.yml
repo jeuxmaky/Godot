@@ -61,7 +61,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          godot --headless --path "${{ steps.project.outputs.dir }}" --scene res://scenes/gameplay.tscn --quit-after 180
+          "$GODOT_BIN" --headless --path "${{ steps.project.outputs.dir }}" --scene res://scenes/gameplay.tscn --quit-after 180
 
       - name: Run static project QA
         shell: bash
