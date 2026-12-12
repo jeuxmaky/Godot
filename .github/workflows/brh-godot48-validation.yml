@@ -43,19 +43,19 @@ jobs:
           mkdir godot
           unzip -q godot.zip -d godot
           chmod +x godot/Godot_v4.8-stable_linux.x86_64
-          echo "$PWD/godot" >> "$GITHUB_PATH"
+          echo "GODOT_BIN=$PWD/godot/Godot_v4.8-stable_linux.x86_64" >> "$GITHUB_ENV"
 
       - name: Import project and parse resources
         shell: bash
         run: |
           set -euo pipefail
-          godot --headless --editor --path "${{ steps.project.outputs.dir }}" --quit
+          "$GODOT_BIN" --headless --editor --path "${{ steps.project.outputs.dir }}" --quit
 
       - name: Launch main menu scene
         shell: bash
         run: |
           set -euo pipefail
-          godot --headless --path "${{ steps.project.outputs.dir }}" --scene res://scenes/main_menu.tscn --quit-after 180
+          "$GODOT_BIN" --headless --path "${{ steps.project.outputs.dir }}" --scene res://scenes/main_menu.tscn --quit-after 180
 
       - name: Launch gameplay scene
         shell: bash
