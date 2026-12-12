@@ -79,16 +79,15 @@ func get_glide_velocity() -> Vector3:
     return lateral + forward + drift + Vector3.DOWN * descent_speed
 
 func _process(delta: float) -> void:
-    if not is_deployed:
-        return
-    _time += delta
-    var wind_roll := clampf(-wind_velocity.x * 0.018, -0.22, 0.22)
-    var wind_pitch := clampf(wind_velocity.z * 0.012, -0.12, 0.12)
-    var steer_roll := -steering_input.x * steering_response * 0.32
-    var target_roll := wind_roll + steer_roll + sin(_time * 1.7) * sway_strength * 0.10
-    var target_pitch := wind_pitch + steering_input.y * 0.12 + sin(_time * 1.1) * 0.035
-    model.rotation = _base_rotation + Vector3(target_pitch, steering_input.x * 0.12, target_roll)
-    var breathing := 1.0 + sin(_time * 2.4) * 0.012
+    if is_deployed:
+        _time += delta
+        var wind_roll := clampf(-wind_velocity.x * 0.018, -0.22, 0.22)
+        var wind_pitch := clampf(wind_velocity.z * 0.012, -0.12, 0.12)
+        var steer_roll := -steering_input.x * steering_response * 0.32
+        var target_roll := wind_roll + steer_roll + sin(_time * 1.7) * sway_strength * 0.10
+        var target_pitch := wind_pitch + steering_input.y * 0.12 + sin(_time * 1.1) * 0.035
+        model.rotation = _base_rotation + Vector3(target_pitch, steering_input.x * 0.12, target_roll)
+    var breathing := 1.0 + sin(_time * 2.4) * 0.012 if is_deployed else 1.0
     model.scale = _base_scale * Vector3(_deployment_amount, breathing * _deployment_amount, _deployment_amount)
 
 func _unhandled_input(event: InputEvent) -> void:
