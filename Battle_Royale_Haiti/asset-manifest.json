@@ -1,0 +1,136 @@
+{
+  "project": "Battle Royale Haïti",
+  "version": "0.9.0",
+  "engine": "Godot 4.8",
+  "platform": "Android-first",
+  "branch": "battle-royale-haiti-dev",
+  "source_archive": "https://cdn.creativeclaw.co/u/06f4fc34/zips/34dc5b61-e7ec-400a-9a59-c7605b21df90.zip",
+  "concept_images": [
+    [
+      "BRH_Mikael_Character_Concept_01",
+      "https://b09bcbd3-ede4-4818-99b1-b93781a5b9d2.sandbox.floot.app/_cdn/static/a2d61c6a-e132-4a2f-b1ba-faa72672210d.png"
+    ],
+    [
+      "BRH_Enemy_Scout_Concept_01",
+      "https://b09bcbd3-ede4-4818-99b1-b93781a5b9d2.sandbox.floot.app/_cdn/static/2df9bcec-8820-447f-af36-bc8a23733475.png"
+    ],
+    [
+      "BRH_Haitian_Pickup_Concept_01",
+      "https://b09bcbd3-ede4-4818-99b1-b93781a5b9d2.sandbox.floot.app/_cdn/static/0814459d-061b-4fb6-8932-8891b90bb13c.png"
+    ],
+    [
+      "BRH_Cap_Haitien_Concrete_House_Concept_01",
+      "https://b09bcbd3-ede4-4818-99b1-b93781a5b9d2.sandbox.floot.app/_cdn/static/3e4c94c0-c4aa-41f4-a03c-e6d3974d0717.png"
+    ],
+    [
+      "BRH_Rifle_Asset_Concept_01",
+      "https://b09bcbd3-ede4-4818-99b1-b93781a5b9d2.sandbox.floot.app/_cdn/static/63c75dfb-a523-4b2e-ace2-14521f7c6c12.png"
+    ],
+    [
+      "BRH_Pistol_Asset_Concept_01",
+      "https://b09bcbd3-ede4-4818-99b1-b93781a5b9d2.sandbox.floot.app/_cdn/static/9418b266-4184-4872-88e0-68a923d6a54a.png"
+    ],
+    [
+      "BRH_Medkit_Asset_Concept_01",
+      "https://b09bcbd3-ede4-4818-99b1-b93781a5b9d2.sandbox.floot.app/_cdn/static/7593350f-ae4f-4f45-b5d8-31a26103e080.png"
+    ],
+    [
+      "BRH_Ammo_Crate_Asset_Concept_01",
+      "https://b09bcbd3-ede4-4818-99b1-b93781a5b9d2.sandbox.floot.app/_cdn/static/22e8b5fb-8e92-431e-a0c9-4911ea28d38d.png"
+    ],
+    [
+      "BRH_Palm_Tree_Asset_Concept_01",
+      "https://b09bcbd3-ede4-4818-99b1-b93781a5b9d2.sandbox.floot.app/_cdn/static/0f204fea-e974-4c19-8cac-faa24650f32b.png"
+    ],
+    [
+      "BRH_Banana_Plant_Asset_Concept_01",
+      "https://b09bcbd3-ede4-4818-99b1-b93781a5b9d2.sandbox.floot.app/_cdn/static/52cebf5b-c7e0-43ca-a262-718064a61abc.png"
+    ],
+    [
+      "BRH_Concrete_Barrier_Asset_Concept_01",
+      "https://b09bcbd3-ede4-4818-99b1-b93781a5b9d2.sandbox.floot.app/_cdn/static/39d3cded-006b-4534-9e3e-cbb5f1c416e1.png"
+    ],
+    [
+      "BRH_Road_Lamp_Asset_Concept_01",
+      "https://b09bcbd3-ede4-4818-99b1-b93781a5b9d2.sandbox.floot.app/_cdn/static/4e9bc21e-4c91-418c-af38-d167f8fa4ab5.png"
+    ],
+    [
+      "BRH_Enemy_Female_Scout_Concept_01",
+      "https://b09bcbd3-ede4-4818-99b1-b93781a5b9d2.sandbox.floot.app/_cdn/static/03615261-2dfb-4e0f-a4b6-54777e0b9413.png"
+    ],
+    [
+      "BRH_Enemy_Heavy_Concept_01",
+      "https://b09bcbd3-ede4-4818-99b1-b93781a5b9d2.sandbox.floot.app/_cdn/static/65cd1692-b854-4e5d-b554-867c7fd85563.png"
+    ],
+    [
+      "BRH_Cap_Haitien_Market_Stall_Concept_01",
+      "https://b09bcbd3-ede4-4818-99b1-b93781a5b9d2.sandbox.floot.app/_cdn/static/b2be3e12-7cae-4ad5-8a7d-2a724443b744.png"
+    ],
+    [
+      "BRH_TapTap_Minibus_Concept_01",
+      "https://b09bcbd3-ede4-4818-99b1-b93781a5b9d2.sandbox.floot.app/_cdn/static/bac8ac53-b87f-4a4b-8d4f-9eec73868371.png"
+    ],
+    [
+      "BRH_Motorcycle_Taxi_Concept_01",
+      "https://b09bcbd3-ede4-4818-99b1-b93781a5b9d2.sandbox.floot.app/_cdn/static/528400c7-1e93-4d55-bcf7-24bd4a0613f3.png"
+    ],
+    [
+      "BRH_Fishing_Boat_Concept_01",
+      "https://b09bcbd3-ede4-4818-99b1-b93781a5b9d2.sandbox.floot.app/_cdn/static/69e5a0f4-5bad-406e-941a-a55ea20b0306.png"
+    ],
+    [
+      "BRH_Water_Tank_Concept_01",
+      "https://b09bcbd3-ede4-4818-99b1-b93781a5b9d2.sandbox.floot.app/_cdn/static/95d35890-5be7-4ae3-8612-f1b03baecec4.png"
+    ],
+    [
+      "BRH_Fuel_Drum_Concept_01",
+      "https://b09bcbd3-ede4-4818-99b1-b93781a5b9d2.sandbox.floot.app/_cdn/static/8f3246c1-3586-448d-b9c5-ef6111715e14.png"
+    ],
+    [
+      "BRH_Wooden_Door_Asset_Concept_01",
+      "https://b09bcbd3-ede4-4818-99b1-b93781a5b9d2.sandbox.floot.app/_cdn/static/3026c3bd-42c3-49d7-a56e-0e9d305bcb68.png"
+    ],
+    [
+      "BRH_Turquoise_Window_Asset_Concept_01",
+      "https://b09bcbd3-ede4-4818-b1-b93781a5b9d2.sandbox.floot.app/_cdn/static/21c4964c-7966-46b4-bcab-454e9530e873.png"
+    ],
+    [
+      "BRH_Street_Basket_Asset_Concept_01",
+      "https://b09bcbd3-ede4-4818-99b1-b93781a5b9d2.sandbox.floot.app/_cdn/static/41d74a55-69be-4ba3-ab7b-d4bdbfdbbc66.png"
+    ],
+    [
+      "BRH_Concrete_Stair_Asset_Concept_01",
+      "https://b09bcbd3-ede4-4818-99b1-b93781a5b9d2.sandbox.floot.app/_cdn/static/953f894f-d39f-4c7f-86d5-dc4c0f8019d9.png"
+    ]
+  ],
+  "mikael_3d": {
+    "rigged_glb": "https://cdn.creativeclaw.co/u/06f4fc34/3d-models/34410c1c-8f14-4e4a-964e-30546925ebc4.glb",
+    "unrigged_backup": "https://cdn.creativeclaw.co/u/06f4fc34/3d-models/8bb54179-3a98-417b-80ff-7c5d1bad8ad7.glb",
+    "bones": 52,
+    "vertices": 4440,
+    "baked_animation_clips": 0,
+    "procedural_animations": [
+      "idle",
+      "walk/run",
+      "freefall",
+      "parachute pose",
+      "fire recoil"
+    ]
+  },
+  "validation": {
+    "godot_4_8_import": "passed",
+    "main_menu_headless_launch": "passed",
+    "gameplay_headless_launch": "passed",
+    "android_device_test": "not_run",
+    "android_export": "not_run",
+    "visual_pose_review": "pending",
+    "fps_memory_thermal_profile": "not_run"
+  },
+  "constraints": [
+    "24 concept images only; not hundreds yet",
+    "Only Mikael has a rigged 3D conversion",
+    "No baked animation clips",
+    "Floot storage limit reached at 202 MB / 200 MB",
+    "Creative Claw balance last observed: 20 credits; model conversion minimum 40 credits unrigged"
+  ]
+}
