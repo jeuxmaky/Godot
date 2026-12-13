@@ -14,6 +14,7 @@ checks = {
     "building_target_required": "begins_with(\"buildings_\")" in interior and "intersect_ray(query)" in interior,
     "haitian_interior_assets": "bed_single.glb" in interior and "plastic_chair.glb" in interior and "water_gallon.glb" in interior,
     "orthophoto_grass_scatter": "cap_haitien_orthophoto_1m.jpg" in game and "Herbe_Ortho_Verifiee" in game,
+    "utility_pole_overhead_cables": "Cables_Electriques_Cap_Haitien" in game and "_create_utility_cables()" in game,
     "mobile_interaction_buttons": "\"VÉHICULE H\"" in game and "\"MAISON E\"" in game,
 }
 failed = [name for name, ok in checks.items() if not ok]
