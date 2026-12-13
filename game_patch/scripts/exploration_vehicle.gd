@@ -15,7 +15,7 @@ func _ready() -> void:
     var shape := BoxShape3D.new()
     shape.size = Vector3(2.0, 1.35, 4.2)
     collision.shape = shape
-    collision.position.y = 0.82
+    collision.position.y = 0.68
     add_child(collision)
     _build_visual()
     var pivot := Node3D.new()
