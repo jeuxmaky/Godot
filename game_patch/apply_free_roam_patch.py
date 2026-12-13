@@ -43,7 +43,8 @@ edit("scripts/gameplay.gd", [
     ("    add_child(player)\n\nfunc _spawn_aircraft()", "    add_child(player)\n    if FREE_ROAM_MODE:\n        var ground_y := _ground_height_at(SPAWN_POSITION.x, SPAWN_POSITION.z)\n        player.position = Vector3(SPAWN_POSITION.x, ground_y + 1.25, SPAWN_POSITION.z)\n        player.has_landed = true\n        player.is_parachuting = false\n\nfunc _setup_free_roam() -> void:\n    exploration_vehicle = BRHExplorationVehicle.new()\n    exploration_vehicle.name = \"VehiculeExploration\"\n    var car_x := SPAWN_POSITION.x + 14.0\n    exploration_vehicle.position = Vector3(car_x, _ground_height_at(car_x, SPAWN_POSITION.z - 8.0), SPAWN_POSITION.z - 8.0)\n    add_child(exploration_vehicle)\n    exploration_vehicle.set_player(player)\n    exploration_interior = BRHExplorationInterior.new()\n    exploration_interior.name = \"InterieurMaisonVisitable\"\n    add_child(exploration_interior)\n\nfunc _spawn_aircraft()"),
     ("    _add_building_collisions(root)\n", "    _add_building_collisions(root)\n    _create_utility_cables()\n    _scatter_orthophoto_grass()\n"),
     ("func _find_mesh_named(root: Node, target_name: String) -> MeshInstance3D:\n", """func _scatter_orthophoto_grass() -> void:
-    var orthophoto: Texture2D = load("res://data/orthophoto/cap_haitien_orthophoto_1m.jpg")\n    var image: Image = orthophoto.get_image() if orthophoto != null else null
+    var orthophoto: Texture2D = load("res://data/orthophoto/cap_haitien_orthophoto_1m.jpg")
+    var image: Image = orthophoto.get_image() if orthophoto != null else null
     if image == null or image.is_empty():
         push_warning("Orthophoto indisponible : herbe non générée.")
         return
