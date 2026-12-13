@@ -1,5 +1,5 @@
 from pathlib import Path
-root = Path("source/Cap_Haitien_Zone01_Godot48")
+root = Path(__file__).resolve().parents[2] / "source" / "Cap_Haitien_Zone01_Godot48"
 game = (root / "scripts/gameplay.gd").read_text(encoding="utf-8")
 player = (root / "scripts/player_controller.gd").read_text(encoding="utf-8")
 vehicle = (root / "scripts/exploration_vehicle.gd").read_text(encoding="utf-8")
