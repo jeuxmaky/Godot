@@ -103,7 +103,7 @@ edit("scripts/main_menu.gd", [
 ])
 
 edit("scripts/gameplay.gd", [
-    ("func _scatter_orthophoto_grass() -> void:\\n", """func _create_utility_cables() -> void:
+    ("func _scatter_orthophoto_grass() -> void:\n", """func _create_utility_cables() -> void:
     # Coordinates are taken from the 11 utility-pole meshes in the Cap-Haïtien environment GLB.
     var poles := [
         Vector2(207.46, -1125.13), Vector2(410.79, -1256.25),
