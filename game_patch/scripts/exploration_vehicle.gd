@@ -91,6 +91,8 @@ func interact(player: BRHPlayerController) -> void:
         driving = true
     else:
         driving = false
+        speed = 0.0
+        velocity = Vector3.ZERO
         vehicle_camera.current = false
         driver.visible = true
         driver.set_physics_process(true)
@@ -120,5 +122,7 @@ func _physics_process(delta: float) -> void:
     velocity.z = forward.z * speed
     velocity.y = -0.5 if is_on_floor() else velocity.y - 22.0 * delta
     move_and_slide()
+    global_position.x = clampf(global_position.x, 4.0, 2996.0)
+    global_position.z = clampf(global_position.z, -2996.0, -4.0)
     for wheel in wheels:
         wheel.rotate_x(speed * delta / 0.48)
