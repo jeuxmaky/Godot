@@ -18,7 +18,7 @@ edit("scripts/player_controller.gd", [
 ])
 
 edit("scripts/player_controller.gd", [
-    ("func _check_world_bounds() -> void:\\n    if free_roam_mode:\\n        return\\n", """func _check_world_bounds() -> void:
+    ("func _check_world_bounds() -> void:\n    if free_roam_mode:\n        return\n", """func _check_world_bounds() -> void:
     if free_roam_mode:
         if global_position.y < -20.0 or global_position.x < 4.0 or global_position.x > 2996.0 or global_position.z < -2996.0 or global_position.z > -4.0:
             var safe_x := clampf(global_position.x, 6.0, 2994.0)
