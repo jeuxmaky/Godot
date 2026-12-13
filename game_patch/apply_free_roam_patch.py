@@ -87,4 +87,45 @@ edit("scripts/main_menu.gd", [
     ("Échap : pause\\nMobile : pavé + boutons à droite", "H : monter / descendre du véhicule\\nE : entrer dans une maison visée / sortir\\nÉchap : pause\\nMobile : pavé + boutons à droite")
 ])
 
+edit("scripts/gameplay.gd", [
+    ("    _add_building_collisions(root)\\n    _scatter_orthophoto_grass()\\n", "    _add_building_collisions(root)\\n    _create_utility_cables()\\n    _scatter_orthophoto_grass()\\n"),
+    ("func _scatter_orthophoto_grass() -> void:\\n", """func _create_utility_cables() -> void:
+    # Coordinates are taken from the 11 utility-pole meshes in the Cap-Haïtien environment GLB.
+    var poles := [
+        Vector2(207.46, -1125.13), Vector2(410.79, -1256.25),
+        Vector2(288.22, -2048.33), Vector2(342.33, -1912.43),
+        Vector2(525.38, -2152.10), Vector2(651.33, -2391.30),
+        Vector2(611.61, -2491.41), Vector2(515.32, -2532.57),
+        Vector2(1485.02, -325.10), Vector2(1746.88, -799.14),
+        Vector2(2396.19, -1052.30)
+    ]
+    var edges := [[0, 1], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7], [8, 9], [9, 10]]
+    var wire_material := StandardMaterial3D.new()
+    wire_material.albedo_color = Color("#24282a")
+    wire_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    var cable_mesh := ImmediateMesh.new()
+    cable_mesh.surface_begin(Mesh.PRIMITIVE_LINES, wire_material)
+    for edge in edges:
+        var a: Vector2 = poles[edge[0]]
+        var b: Vector2 = poles[edge[1]]
+        var start := Vector3(a.x, _ground_height_at(a.x, a.y) + 8.2, a.y)
+        var finish := Vector3(b.x, _ground_height_at(b.x, b.y) + 8.2, b.y)
+        for side in [-0.72, 0.0, 0.72]:
+            var p0 := start + Vector3(side, 0, 0)
+            var p1 := (start + finish) * 0.5 + Vector3(side, -0.75, 0)
+            var p2 := finish + Vector3(side, 0, 0)
+            cable_mesh.surface_add_vertex(p0)
+            cable_mesh.surface_add_vertex(p1)
+            cable_mesh.surface_add_vertex(p1)
+            cable_mesh.surface_add_vertex(p2)
+    cable_mesh.surface_end()
+    var cables := MeshInstance3D.new()
+    cables.name = "Cables_Electriques_Cap_Haitien"
+    cables.mesh = cable_mesh
+    cables.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    add_child(cables)
+
+func _scatter_orthophoto_grass() -> void:
+""")
+])
 print("FREE ROAM PATCH: APPLIED")
