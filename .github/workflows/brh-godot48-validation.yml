@@ -84,3 +84,4 @@ jobs:
           else
             echo "Static QA script not present; Godot import and scene launch checks completed."
           fi
+          python3 ../../game_patch/qa/free_roam_check.py
