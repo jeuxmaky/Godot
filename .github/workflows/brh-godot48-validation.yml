@@ -14,6 +14,11 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
+      - name: Checkout project patches
+        uses: actions/checkout@v4
+        with:
+          ref: brh-v0.9.0-godot48-validation
+
       - name: Download verified Battle Royale Haiti v0.9.0 source archive
         shell: bash
         run: |
@@ -23,6 +28,12 @@ jobs:
             -o brh-v0.9.0.zip
           echo "1dbf2baea8e4413dd65ea1e269757988850515301b0ddf7fcf29ec81d671d12c  brh-v0.9.0.zip" | sha256sum --check
           unzip -q brh-v0.9.0.zip -d source
+          PROJECT_DIR="$(find source -name project.godot -type f -print -quit | xargs dirname)"
+          cp game_patch/scripts/exploration_vehicle.gd "$PROJECT_DIR/scripts/"
+          cp game_patch/scripts/exploration_interior.gd "$PROJECT_DIR/scripts/"
+          python3 game_patch/apply_free_roam_patch.py
+          grep -q 'const FREE_ROAM_MODE := true' "$PROJECT_DIR/scripts/gameplay.gd"
+          grep -q 'free_roam_mode or is_eliminated' "$PROJECT_DIR/scripts/player_controller.gd"
 
       - name: Locate Godot project
         id: project
