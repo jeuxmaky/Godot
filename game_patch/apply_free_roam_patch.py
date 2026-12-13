@@ -17,6 +17,21 @@ edit("scripts/player_controller.gd", [
     ("func take_damage(amount: float, _attacker: Node = null) -> void:\n    if is_eliminated or amount <= 0.0:", "func take_damage(amount: float, _attacker: Node = null) -> void:\n    if free_roam_mode or is_eliminated or amount <= 0.0:")
 ])
 
+edit("scripts/player_controller.gd", [
+    ("func _check_world_bounds() -> void:\\n    if free_roam_mode:\\n        return\\n", """func _check_world_bounds() -> void:
+    if free_roam_mode:
+        if global_position.y < -20.0 or global_position.x < 4.0 or global_position.x > 2996.0 or global_position.z < -2996.0 or global_position.z > -4.0:
+            var safe_x := clampf(global_position.x, 6.0, 2994.0)
+            var safe_z := clampf(global_position.z, -2994.0, -6.0)
+            var query := PhysicsRayQueryParameters3D.create(Vector3(safe_x, 500.0, safe_z), Vector3(safe_x, -100.0, safe_z))
+            query.exclude = [get_rid()]
+            var hit := get_world_3d().direct_space_state.intersect_ray(query)
+            global_position = hit.position + Vector3.UP * 1.5 if not hit.is_empty() else Vector3(safe_x, 160.0, safe_z)
+            velocity = Vector3.ZERO
+        return
+""")
+])
+
 edit("scripts/gameplay.gd", [
     ("const ZONE_DAMAGE_PER_SECOND := 5.0\n", "const ZONE_DAMAGE_PER_SECOND := 5.0\nconst FREE_ROAM_MODE := true\n"),
     ("var end_summary: Label\n", "var end_summary: Label\nvar exploration_vehicle: BRHExplorationVehicle\nvar exploration_interior: BRHExplorationInterior\n"),
