@@ -8,6 +8,7 @@ var driving := false
 var speed := 0.0
 var vehicle_camera: Camera3D
 var wheels: Array[MeshInstance3D] = []
+var speed_label: Label
 
 func _ready() -> void:
     var collision := CollisionShape3D.new()
@@ -27,6 +28,23 @@ func _ready() -> void:
     vehicle_camera = Camera3D.new()
     vehicle_camera.fov = 78.0
     arm.add_child(vehicle_camera)
+    var hud := CanvasLayer.new()
+    hud.layer = 12
+    add_child(hud)
+    speed_label = Label.new()
+    speed_label.anchor_left = 1.0
+    speed_label.anchor_right = 1.0
+    speed_label.anchor_top = 1.0
+    speed_label.anchor_bottom = 1.0
+    speed_label.offset_left = -250.0
+    speed_label.offset_right = -24.0
+    speed_label.offset_top = -112.0
+    speed_label.offset_bottom = -32.0
+    speed_label.add_theme_font_size_override("font_size", 24)
+    speed_label.add_theme_color_override("font_color", Color("#f4efe2"))
+    speed_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+    speed_label.visible = false
+    hud.add_child(speed_label)
 
 func _mat(color: Color, metallic := 0.0) -> StandardMaterial3D:
     var material := StandardMaterial3D.new()
@@ -102,6 +120,12 @@ func interact(player: BRHPlayerController) -> void:
         driver.global_position = global_position + global_basis.x * 2.2 + Vector3.UP * 0.8
         driver.velocity = Vector3.ZERO
         driver.camera.current = true
+
+func _process(_delta: float) -> void:
+    if is_instance_valid(speed_label):
+        speed_label.visible = driving
+        if driving:
+            speed_label.text = "KM/H %03d\\nH : SORTIR" % roundi(absf(speed) * 3.6)
 
 func _physics_process(delta: float) -> void:
     if not driving:
