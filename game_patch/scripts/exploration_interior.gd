@@ -4,6 +4,7 @@ class_name BRHExplorationInterior
 var visitor: BRHPlayerController
 var inside := false
 var return_transform := Transform3D.IDENTITY
+var room_node: Node3D
 const ROOM_ORIGIN := Vector3(1500.0, 520.0, -1500.0)
 
 func _ready() -> void:
@@ -35,6 +36,7 @@ func _build_room() -> void:
     var room := Node3D.new()
     room.name = "MaisonHaitienneInterieur"
     room.position = ROOM_ORIGIN
+    room_node = room
     add_child(room)
     var plaster := Color("#d7c6a4")
     var wood := Color("#65452f")
@@ -86,7 +88,7 @@ func interact(player: BRHPlayerController) -> void:
     visitor = player
     return_transform = player.global_transform
     inside = true
-    get_child(0).visible = true
+    room_node.visible = true
     player.global_position = ROOM_ORIGIN + Vector3(0, 0.95, 2.7)
     player.velocity = Vector3.ZERO
 
@@ -95,4 +97,4 @@ func _leave_house() -> void:
         visitor.global_transform = return_transform
         visitor.velocity = Vector3.ZERO
     inside = false
-    get_child(0).visible = false
+    room_node.visible = false
